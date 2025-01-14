@@ -1,4 +1,4 @@
-import { LaptopOutlined, NotificationOutlined, SettingOutlined, UserOutlined } from '@ant-design/icons';
+import { LaptopOutlined, NotificationOutlined, SettingOutlined, UserOutlined, UsergroupAddOutlined } from '@ant-design/icons';
 import { Layout, Menu, theme } from 'antd';
 import { Link, Outlet } from 'react-router-dom';
 
@@ -22,7 +22,7 @@ const items = [
   },
   {
     key: 'mentorship',
-    icon: <LaptopOutlined />,
+    icon: <UsergroupAddOutlined />,
     label: <Link to="/admin/mentorship">Mentorship</Link>,
   },
   {
