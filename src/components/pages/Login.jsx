@@ -1,109 +1,121 @@
-// Admin Login page
 "use client"
-
 import { useState } from "react"
-import { Link, useNavigate } from "react-router-dom"
 import { Eye, EyeOff } from "lucide-react"
 import { NavMain } from "../nav-main"
 
-const Login = () => {
+function Login() {
+  const [email, setEmail] = useState("")
+  const [password, setPassword] = useState("")
   const [showPassword, setShowPassword] = useState(false)
-  const [formData, setFormData] = useState({
-    matricOrEmail: "",
-    password: "",
-  })
-  const navigate = useNavigate()
+  const [activeState, setActiveState] = useState("default") 
+  const [emailError, setEmailError] = useState("")
 
-  const handleChange = (e) => {
-    const { id, value } = e.target
-    setFormData((prev) => ({
-      ...prev,
-      [id]: value,
-    }))
+  const handleEmailChange = (e) => {
+    setEmail(e.target.value)
+    setEmailError("")
   }
 
   const handleSubmit = (e) => {
     e.preventDefault()
-    // authentication logic
-    console.log("Login attempt with:", formData)
 
-    // navigate to dashboard
-    navigate("/dashboard")
+    // Simple validation for demo purposes
+    if (!email.includes("@")) {
+      setEmailError("Please enter a valid email address")
+      setActiveState("error")
+      return
+    }
+
+    // you would handle authentication here
+    console.log("Login attempt with:", { email, password })
+  }
+
+  const togglePasswordVisibility = () => {
+    setShowPassword(!showPassword)
   }
 
   return (
-    <div className="min-h-screen bg-[#fafafb]">
-      <NavMain/>
+    <div className="min-h-screen bg-white flex flex-col">
+     
+        <NavMain/>
 
-      <main className="container mx-auto px-4 flex flex-col items-center justify-center mt-16 max-w-md">
-        <div className="w-full space-y-6">
-          <div className="text-center space-y-2">
-            <h1 className="text-3xl font-bold text-[#2a2a2a]">Welcome back!</h1>
-            <p className="text-[#47484b] max-w-sm mx-auto">
-              Sign in to access resources and connect with your Psychology community
+      <main className="flex-1 flex items-center justify-center px-4 py-8">
+        <div className="w-full max-w-md">
+          <div className="mb-8">
+            <h1 className="text-[#444444] text-2xl font-semibold mb-2">Welcome back!</h1>
+            <p className="text-[#5b5c60] text-sm">
+              Sign in to access resources and connect with your Psychology community.
             </p>
           </div>
 
-          <form className="space-y-6 mt-8" onSubmit={handleSubmit}>
-            <div className="space-y-2">
-              <label htmlFor="matricOrEmail" className="block text-sm font-medium text-[#47484b]">
-                Matric Number / Email Address
+          <form onSubmit={handleSubmit} className="space-y-6">
+            <div className="space-y-1.5">
+              <label htmlFor="email" className="text-[#444444] text-sm">
+                Email Address
               </label>
-              <input
-                id="matricOrEmail"
-                type="text"
-                value={formData.matricOrEmail}
-                onChange={handleChange}
-                placeholder="Enter your Matric Number or Email Address"
-                className="w-full px-3 py-2 border border-[#cacdd5] rounded-md focus:outline-none focus:ring-2 focus:ring-[#2561ed]/50"
-                required
-              />
+              <div className="relative">
+                <input
+                  id="email"
+                  type="email"
+                  value={email}
+                  onChange={handleEmailChange}
+                  placeholder="name@example.com"
+                  className={`w-full px-3 py-2.5 border ${
+                    emailError ? "border-[#ca001a]" : "border-[#cacdd5]"
+                  } rounded-md bg-white text-[#444444] text-sm focus:outline-none focus:border-[#2561ed]`}
+                  onFocus={() => setActiveState("active")}
+                  onBlur={() => !emailError && setActiveState("default")}
+                />
+                {emailError && <p className="text-[#ca001a] text-xs mt-1">{emailError}</p>}
+              </div>
             </div>
 
-            <div className="space-y-2">
-              <label htmlFor="password" className="block text-sm font-medium text-[#47484b]">
+            <div className="space-y-1.5">
+              <label htmlFor="password" className="text-[#444444] text-sm">
                 Password
               </label>
               <div className="relative">
                 <input
                   id="password"
                   type={showPassword ? "text" : "password"}
-                  value={formData.password}
-                  onChange={handleChange}
-                  placeholder="********"
-                  className="w-full px-3 py-2 border border-[#cacdd5] rounded-md focus:outline-none focus:ring-2 focus:ring-[#2561ed]/50"
-                  required
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  placeholder="••••••••"
+                  className="w-full px-3 py-2.5 border border-[#cacdd5] rounded-md bg-white text-[#444444] text-sm focus:outline-none focus:border-[#2561ed] pr-10"
+                  onFocus={() => setActiveState("active")}
+                  onBlur={() => !emailError && setActiveState("default")}
                 />
                 <button
                   type="button"
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-[#a2a4aa]"
-                  aria-label={showPassword ? "Hide password" : "Show password"}
-                  onClick={() => setShowPassword(!showPassword)}
+                  onClick={togglePasswordVisibility}
+                  className="absolute right-3 top-1/2 -translate-y-1/2 text-[#797b80]"
                 >
-                  {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
+                  {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
                 </button>
               </div>
-              <div className="flex justify-end">
-                <Link to="/forgot-password" className="text-sm text-[#797b80] hover:text-[#2561ed]">
-                  Forgot Password?
-                </Link>
-              </div>
+            </div>
+
+            <div className="flex justify-end">
+              <a href="#" className="text-[#2561ed] text-xs">
+                Forgot Password?
+              </a>
             </div>
 
             <button
               type="submit"
-              className="w-full py-3 bg-[#c0c0c0] text-white rounded-md hover:bg-[#b0b0b0] transition-colors"
+              className={`w-full py-2.5 rounded-md text-sm font-medium ${
+                activeState === "active" ? "bg-[#2561ed] text-white" : "bg-[#c0c0c0] text-white"
+              }`}
             >
               Login
             </button>
-          </form>
 
-          <div className="text-center text-sm text-[#797b80]">
-            Don't have an Account?{" "}
-            <Link to="/signup" className="text-[#2561ed] hover:underline">
-              Sign Up
-            </Link>
-          </div>
+            <div className="text-center text-xs text-[#5b5c60]">
+              Don't have an account?{" "}
+              <a href="#" className="text-[#2561ed]">
+                Sign Up
+              </a>
+            </div>
+          </form>
         </div>
       </main>
     </div>
@@ -111,5 +123,4 @@ const Login = () => {
 }
 
 export default Login
-
 
