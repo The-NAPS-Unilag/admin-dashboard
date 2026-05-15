@@ -1,6 +1,37 @@
-# React + Vite
+# React + Vite Admin Dashboard
 
 This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+
+## Getting Started
+
+### Prerequisites
+
+- Node.js (v18 or higher)
+- npm or yarn
+
+### Setup
+
+1. Clone the repository
+2. Install dependencies:
+   ```bash
+   npm install
+   ```
+3. Set up environment variables:
+   - Copy `.env.example` to `.env`:
+     ```bash
+     cp .env.example .env
+     ```
+   - Open `.env` and fill in the required values.
+4. Start the development server:
+   ```bash
+   npm run dev
+   ```
+
+## Environment Variables
+
+This project uses environment variables for configuration. All client-side environment variables must be prefixed with `VITE_`.
+
+Refer to [.env.example](.env.example) for the list of required variables.
 
 Currently, two official plugins are available:
 
