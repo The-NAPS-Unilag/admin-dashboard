@@ -20,7 +20,7 @@ export function SiteHeader() {
     <header className="bg-background sticky top-0 z-50 flex w-full items-center border-b">
       <div className="flex h-(--header-height) w-full items-center gap-2 px-4">
         <div className="flex items-center gap-2">
-          <div className="w-6 h-6 bg-blue-600 rounded" />
+          <img src="/NAPS_LOGO.png" alt="NAPS" className="w-6 h-6 object-contain" />
           <Button className="h-8 w-8" variant="ghost" size="icon" onClick={toggleSidebar}>
             <SidebarIcon />
           </Button>

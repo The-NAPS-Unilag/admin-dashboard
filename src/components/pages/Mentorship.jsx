@@ -232,27 +232,53 @@ const Mentorship = () => {
                   <form onSubmit={handleCreatePairing} className="space-y-4">
                     <div>
                       <label className="block text-sm font-medium text-gray-700 mb-1">
-                        Mentor User ID
+                        Mentor
                       </label>
-                      <Input
-                        type="number"
-                        placeholder="e.g. 42"
-                        value={pairMentorId}
-                        onChange={(e) => setPairMentorId(e.target.value)}
-                        min="1"
-                      />
+                      {(() => {
+                        const approved = mentorApps.filter(a => a.status === 'approved');
+                        return (
+                          <select
+                            value={pairMentorId}
+                            onChange={(e) => setPairMentorId(e.target.value)}
+                            className="w-full h-9 rounded-md border border-input bg-white px-3 py-1 text-sm shadow-sm focus:outline-none focus:ring-1 focus:ring-ring"
+                          >
+                            <option value="">— Select a mentor —</option>
+                            {approved.length === 0
+                              ? <option disabled>No approved mentors yet</option>
+                              : approved.map(a => (
+                                  <option key={a.applicant_id} value={a.applicant_id}>
+                                    {a.applicant_name || `User #${a.applicant_id}`}
+                                  </option>
+                                ))
+                            }
+                          </select>
+                        );
+                      })()}
                     </div>
                     <div>
                       <label className="block text-sm font-medium text-gray-700 mb-1">
-                        Mentee User ID
+                        Mentee
                       </label>
-                      <Input
-                        type="number"
-                        placeholder="e.g. 73"
-                        value={pairMenteeId}
-                        onChange={(e) => setPairMenteeId(e.target.value)}
-                        min="1"
-                      />
+                      {(() => {
+                        const approved = menteeApps.filter(a => a.status === 'approved');
+                        return (
+                          <select
+                            value={pairMenteeId}
+                            onChange={(e) => setPairMenteeId(e.target.value)}
+                            className="w-full h-9 rounded-md border border-input bg-white px-3 py-1 text-sm shadow-sm focus:outline-none focus:ring-1 focus:ring-ring"
+                          >
+                            <option value="">— Select a mentee —</option>
+                            {approved.length === 0
+                              ? <option disabled>No approved mentees yet</option>
+                              : approved.map(a => (
+                                  <option key={a.student_id} value={a.student_id}>
+                                    {a.matric_no} — Level {a.level}
+                                  </option>
+                                ))
+                            }
+                          </select>
+                        );
+                      })()}
                     </div>
                     {pairMsg && (
                       <div className={`text-sm px-3 py-2 rounded ${pairSuccess ? 'bg-green-50 text-green-700' : 'bg-red-50 text-red-700'}`}>
