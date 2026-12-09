@@ -2,6 +2,7 @@ import { useState, useEffect, Fragment } from 'react';
 import { Search, Plus, Trash2, ChevronRight, MessageSquare, Users, X } from 'lucide-react';
 import { Input } from '../ui/input';
 import { getForums, createForum, deleteForum, getForumThreads } from '../../apiCalls/admin';
+import { formatDate as formatServerDate } from '@/lib/dates';
 
 const Forums = () => {
   const [forums, setForums] = useState([]);
@@ -91,7 +92,7 @@ const Forums = () => {
     f.description?.toLowerCase().includes(search.toLowerCase())
   );
 
-  const formatDate = (str) => str ? new Date(str).toLocaleDateString() : '—';
+  const formatDate = (str) => formatServerDate(str);
 
   return (
     <div className="flex flex-col h-full bg-gray-100">

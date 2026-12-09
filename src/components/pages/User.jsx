@@ -2,6 +2,7 @@ import { useState, useEffect, Fragment } from 'react';
 import { Search, SlidersVertical, ChevronRight, Trash2, UserX, UserCheck } from 'lucide-react';
 import { Input } from '../ui/input';
 import { getUsers, deactivateUser, reactivateUser, deleteUser } from '../../apiCalls/admin';
+import { formatDate } from '@/lib/dates';
 
 const User = () => {
   const [users, setUsers] = useState([]);
@@ -195,7 +196,7 @@ const User = () => {
                             <div>
                               <div className="font-medium text-gray-500">Joined</div>
                               <div className="mt-1">
-                                {user.created_at ? new Date(user.created_at).toLocaleDateString() : '—'}
+                                {formatDate(user.created_at)}
                               </div>
                             </div>
                           </div>

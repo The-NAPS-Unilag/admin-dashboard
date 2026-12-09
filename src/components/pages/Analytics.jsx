@@ -37,10 +37,23 @@ const Analytics = () => {
       const a = document.createElement('a');
       a.href = url;
       a.download = filename;
+      // Firefox needs the link in the page; revoking at once can cancel the
+      // download in Safari.
+      document.body.appendChild(a);
       a.click();
-      URL.revokeObjectURL(url);
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
     } catch (e) {
-      alert(e.response?.data?.message || 'Export failed.');
+      // With responseType 'blob' the error body is a Blob, not JSON.
+      let message = e.response?.data?.message;
+      if (!message && e.response?.data instanceof Blob) {
+        try {
+          message = JSON.parse(await e.response.data.text()).message;
+        } catch {
+          /* not JSON */
+        }
+      }
+      alert(message || 'Export failed.');
     } finally {
       setExporting('');
     }

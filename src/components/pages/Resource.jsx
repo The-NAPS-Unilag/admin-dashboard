@@ -1,8 +1,9 @@
 import { useState, useEffect, Fragment } from 'react';
 import { Search, ChevronRight, Check, X } from 'lucide-react';
 import { Input } from '../ui/input';
-import { Link } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { getResources, approveResource, rejectResource } from '../../apiCalls/admin';
+import { formatDate } from '@/lib/dates';
 
 const statusColor = (s) =>
   ({ approved: 'text-green-600', pending: 'text-amber-500', rejected: 'text-red-600' }[s] ?? 'text-gray-600');
@@ -17,6 +18,16 @@ const Resource = () => {
   const [error, setError] = useState('');
   const [expanded, setExpanded] = useState(null);
   const [actionLoading, setActionLoading] = useState(null);
+  // Message handed over by the upload page ("Resource uploaded...").
+  const location = useLocation();
+  const navigate = useNavigate();
+  const [notice, setNotice] = useState(location.state?.notice || '');
+  useEffect(() => {
+    if (location.state?.notice) {
+      // Drop it from history so a refresh doesn't show it again.
+      navigate(location.pathname, { replace: true, state: null });
+    }
+  }, [location.state, location.pathname, navigate]);
 
   const fetchResources = async (status = '') => {
     setLoading(true);
@@ -105,6 +116,14 @@ const Resource = () => {
           </select>
         </div>
 
+        {notice && (
+          <div role="status" className="mx-6 mt-4 flex items-center justify-between rounded-md border border-green-200 bg-green-50 px-4 py-3 text-sm text-green-800">
+            {notice}
+            <button type="button" onClick={() => setNotice('')} className="text-green-700 hover:text-green-900" aria-label="Dismiss">
+              <X className="h-4 w-4" />
+            </button>
+          </div>
+        )}
         {error && <div className="px-6 py-4 text-red-500 text-sm">{error}</div>}
         {loading ? (
           <div className="px-6 py-8 text-center text-gray-400">Loading…</div>
@@ -187,7 +206,7 @@ const Resource = () => {
                             <div>
                               <div className="font-medium text-gray-500">Uploaded</div>
                               <div className="mt-1">
-                                {r.uploaded_on ? new Date(r.uploaded_on).toLocaleDateString() : '—'}
+                                {formatDate(r.uploaded_on)}
                               </div>
                             </div>
                             <div>

@@ -7,7 +7,8 @@ export function SearchForm({
   ...props
 }) {
   return (
-    <form {...props}>
+    // No search endpoint behind this yet: stop Enter from reloading the page.
+    <form onSubmit={(e) => e.preventDefault()} {...props}>
       <div className="relative">
         <Label htmlFor="search" className="sr-only">
           Search

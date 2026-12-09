@@ -13,7 +13,10 @@ export function AuthProvider({ children }) {
 
   const login = async (email, password) => {
     const res = await loginApi(email, password);
-    const { access_token } = res.data;
+    const access_token = res?.data?.access_token;
+    if (!access_token) {
+      throw new Error('Login response had no access token. Check VITE_API_URL.');
+    }
     localStorage.setItem('adminToken', access_token);
     setToken(access_token);
     return access_token;
