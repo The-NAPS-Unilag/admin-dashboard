@@ -1,6 +1,6 @@
-import axios from 'axios';
+import axios, { API_URL } from './client';
 
-const apiUrl = import.meta.env.VITE_API_URL || '/api';
+const apiUrl = API_URL;
 const apiKey = import.meta.env.VITE_API_KEY || '';
 
 const authHeaders = () => ({
@@ -44,6 +44,16 @@ export const approveResource = (id) =>
 
 export const rejectResource = (id) =>
   axios.put(`${apiUrl}/admins/resources/${id}/reject`, {}, { headers: authHeaders() });
+
+// Multipart upload. Don't set Content-Type yourself: the browser adds the
+// multipart boundary. onUploadProgress gets a 0-100 percentage.
+export const uploadResource = (formData, onUploadProgress) =>
+  axios.post(`${apiUrl}/resources/`, formData, {
+    headers: authHeaders(),
+    onUploadProgress: (e) => {
+      if (onUploadProgress && e.total) onUploadProgress(Math.round((e.loaded / e.total) * 100));
+    },
+  });
 
 // --- Events ---
 export const getEvents = (status = '') =>

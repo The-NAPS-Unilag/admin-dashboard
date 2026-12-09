@@ -2,6 +2,7 @@ import { useState, useEffect, Fragment } from 'react';
 import { Search, Check, X, ChevronRight } from 'lucide-react';
 import { Input } from '../ui/input';
 import { getEvents, approveEvent, rejectEvent } from '../../apiCalls/admin';
+import { formatDate } from '@/lib/dates';
 
 const Events = () => {
   const [events, setEvents] = useState([]);
@@ -116,7 +117,7 @@ const Events = () => {
                       <td className="py-3 px-4 font-medium">{ev.name}</td>
                       <td className="py-3 px-4 capitalize">{ev.event_type}</td>
                       <td className="py-3 px-4">
-                        {ev.date ? new Date(ev.date).toLocaleDateString() : '—'}
+                        {formatDate(ev.date)}
                       </td>
                       <td className="py-3 px-4">{ev.location}</td>
                       <td className="py-3 px-4">
@@ -172,7 +173,7 @@ const Events = () => {
                             <div>
                               <div className="font-medium text-gray-500">Created</div>
                               <div className="mt-1">
-                                {ev.created_on ? new Date(ev.created_on).toLocaleDateString() : '—'}
+                                {formatDate(ev.created_on)}
                               </div>
                             </div>
                             {ev.description && (

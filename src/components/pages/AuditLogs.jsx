@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import { getAuditLogs } from '../../apiCalls/admin';
+import { formatDateTime } from '@/lib/dates';
 
 const AuditLogs = () => {
   const [logs, setLogs] = useState([]);
@@ -57,7 +58,7 @@ const AuditLogs = () => {
                     <td className="py-3 px-4 font-medium">{log.action}</td>
                     <td className="py-3 px-4 text-gray-600 text-sm">{log.details || '—'}</td>
                     <td className="py-3 px-4 text-gray-500 text-sm">
-                      {log.timestamp ? new Date(log.timestamp).toLocaleString() : '—'}
+                      {formatDateTime(log.timestamp)}
                     </td>
                   </tr>
                 ))}
