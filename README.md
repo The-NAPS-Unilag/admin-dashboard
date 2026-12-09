@@ -1,43 +1,34 @@
-# React + Vite Admin Dashboard
+# NAPS admin dashboard
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+The website NAPS admins use to manage users, approve and upload resources, run events, review mentorship applications, moderate forums and read reports. It talks to the [naps-api](https://github.com/The-NAPS-Unilag/naps-api) backend.
 
-## Getting Started
+**New to NAPS?** Start with [HANDOVER.md](HANDOVER.md): how to run all three parts, the settings they need, and how to put them online.
 
-### Prerequisites
+## Run it on your computer
 
-- Node.js (v18 or higher)
-- npm or yarn
+Needs Node.js 18.18 or newer (22 recommended) and the API running.
 
-### Setup
+```bash
+npm install
+cp .env.example .env
+npm run dev
+```
 
-1. Clone the repository
-2. Install dependencies:
-   ```bash
-   npm install
-   ```
-3. Set up environment variables:
-   - Copy `.env.example` to `.env`:
-     ```bash
-     cp .env.example .env
-     ```
-   - Open `.env` and fill in the required values.
-4. Start the development server:
-   ```bash
-   npm run dev
-   ```
+In `.env`, set:
 
-## Environment Variables
+| Setting | What it is |
+|---|---|
+| `VITE_API_URL` | The API address, ending in `/api`. Locally: `http://127.0.0.1:5001/api` |
+| `VITE_API_KEY` | A key made in the API folder with `flask --app run create-api-key` |
 
-This project uses environment variables for configuration. All client-side environment variables must be prefixed with `VITE_`.
+Log in with an admin account made with `flask --app run create-admin` in the API folder.
 
-Refer to [.env.example](.env.example) for the list of required variables.
+## Other commands
 
-Currently, two official plugins are available:
+- `npm run build` builds the production site into `dist/`.
+- `npm run lint` checks the code for mistakes.
+- `npm run preview` serves the built site locally.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react/README.md) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## Deploying
 
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend using TypeScript and enable type-aware lint rules. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+Any static host works. `vercel.json` (Vercel) and `public/_redirects` (Netlify, Cloudflare Pages) make page refreshes work on inner pages. Set `VITE_API_URL` and `VITE_API_KEY` in the host's settings and redeploy after changing them. Full steps are in [HANDOVER.md](HANDOVER.md).
